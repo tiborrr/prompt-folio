@@ -52,8 +52,12 @@ RUN groupadd --system --gid 999 nonroot \
 
 # Install runtime dependencies (e.g., for SSL, requests)
 # Apply Debian security updates on top of the base image, so a fix is not held
-# back until the upstream image is rebuilt
-RUN apt-get update \
+# back until the upstream image is rebuilt. Push builds reuse the cached layer, so
+# bump DEBIAN_SECURITY_REFRESH to pull in a Debian fix before the weekly no-cache
+# rebuild (2026-12-04: OpenSSL 3.5.10-1~deb13u1).
+ARG DEBIAN_SECURITY_REFRESH=2026-12-04
+RUN echo "Debian security refresh: ${DEBIAN_SECURITY_REFRESH}" \
+ && apt-get update \
  && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/*
