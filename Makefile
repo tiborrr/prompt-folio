@@ -24,7 +24,7 @@ lint:
 	uv run ruff check .
 
 typecheck:
-	uv run basedpyright
+	uv run ty check
 
 # The UI tests need the static JS (make install-static) and a Playwright browser
 # (uv run playwright install chromium).

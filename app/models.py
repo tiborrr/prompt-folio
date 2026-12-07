@@ -21,7 +21,7 @@ class ChatMessage(SQLModel, table=True):
     content: str
     created_at: datetime = Field(default_factory=utcnow)
 
-    session: ChatSession = Relationship(back_populates="messages")  # pyright: ignore[reportAny]
+    session: ChatSession = Relationship(back_populates="messages")
 
 
 class ChatSession(SQLModel, table=True):
@@ -32,7 +32,7 @@ class ChatSession(SQLModel, table=True):
     human_takeover: bool = Field(default=False)
     created_at: datetime = Field(default_factory=utcnow)
 
-    messages: list[ChatMessage] = Relationship(  # pyright: ignore[reportAny]
+    messages: list[ChatMessage] = Relationship(
         back_populates="session",
         sa_relationship_kwargs={
             "cascade": "all, delete-orphan",

@@ -81,7 +81,7 @@ make validate
 
 `.github/workflows/ci.yml` runs on every pull request and every push to `main`:
 
-1. **Validate:** `ruff format --check`, `ruff check`, `basedpyright`, `uv audit` and the full test suite (including Playwright).
+1. **Validate:** `ruff format --check`, `ruff check`, `ty check`, `uv audit` and the full test suite (including Playwright).
 2. **Image:** builds the Docker image, smoke-tests `/health` and `/`, and scans it with Trivy. A fixable CRITICAL/HIGH finding blocks the release; accepted findings go in `.trivyignore` with a reason.
 3. **Publish** (`main` only): pushes the image with the commit SHA and `latest` tags to the registry.
 4. **Deploy** (`main` only): connects over SSH with a deploy key that the server pins to `scripts/deploy_remote.sh` (forced command). The script accepts only a commit SHA, pulls that tag, waits for the container healthcheck and rolls back to the previously deployed tag if it does not become healthy.

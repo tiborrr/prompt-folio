@@ -50,7 +50,8 @@ class Limiter:
 
         def decorator(func: Callable[P, Awaitable[R]]) -> Callable[P, Awaitable[R]]:
             # One bucket per route, so limits on different routes do not add up
-            scope = f"{func.__module__}.{func.__qualname__}"
+            qualname = getattr(func, "__qualname__", repr(func))
+            scope = f"{func.__module__}.{qualname}"
 
             @functools.wraps(func)
             async def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:

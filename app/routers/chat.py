@@ -153,8 +153,9 @@ async def index(
     # New visitor, or an id without stored messages yet: show the welcome. The
     # session is stored on the first message, so crawlers and bounces do not
     # fill the database.
-    is_new = not (session_id and is_valid_session_id(session_id))
-    current_id = str(uuid.uuid4()) if is_new or session_id is None else session_id
+    has_valid_id = session_id is not None and is_valid_session_id(session_id)
+    is_new = not has_valid_id
+    current_id = session_id if has_valid_id else str(uuid.uuid4())
     history = [
         ChatMessageData(
             role=ROLE_ASSISTANT, content=await welcome_text(context_store, db)

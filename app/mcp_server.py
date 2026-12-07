@@ -111,8 +111,8 @@ def create_mcp_server(config: Settings) -> MCPServer:
         website_url=base_url,
         auth_server_provider=DatabaseOAuthProvider(config),
         auth=AuthSettings(
-            issuer_url=base_url,  # pyright: ignore[reportArgumentType]
-            resource_server_url=f"{base_url}/mcp",  # pyright: ignore[reportArgumentType]
+            issuer_url=base_url,
+            resource_server_url=f"{base_url}/mcp",
             validate_token_resource=True,
             required_scopes=[MCP_SCOPE],
             client_registration_options=ClientRegistrationOptions(
