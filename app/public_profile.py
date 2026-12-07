@@ -30,8 +30,10 @@ def profile_markdown(context: str) -> str:
     as sections."""
     markdown = editorjs_to_markdown(context).strip()
     match = _OUTER_FENCE.match(markdown)
-    if match and "\n```" not in match.group(1):
-        return match.group(1).strip()
+    if match:
+        inner = match.group(1)
+        if isinstance(inner, str) and "\n```" not in inner:
+            return inner.strip()
     return markdown
 
 

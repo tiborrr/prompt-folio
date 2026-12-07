@@ -67,7 +67,7 @@ def _parse_list(lines: list[str], start: int) -> tuple[dict[str, object], int]:
         if indent > stack[-1][0] and last_item is not None:
             children = last_item["items"]
             assert isinstance(children, list)
-            stack.append((indent, children))  # pyright: ignore[reportUnknownArgumentType]
+            stack.append((indent, children))
         else:
             while len(stack) > 1 and indent < stack[-1][0]:
                 _ = stack.pop()
@@ -165,7 +165,10 @@ def _heading_title(line: str) -> tuple[int, str] | None:
     m = _HEADER_RE.match(line)
     if not m:
         return None
-    return len(m.group(1)), m.group(2).strip()
+    hashes, title = m.group(1), m.group(2)
+    if not isinstance(hashes, str) or not isinstance(title, str):
+        return None
+    return len(hashes), title.strip()
 
 
 def _normalise(title: str) -> str:

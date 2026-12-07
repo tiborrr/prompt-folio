@@ -1,4 +1,3 @@
-# pyright: reportArgumentType=false
 from __future__ import annotations
 
 import asyncio
@@ -97,10 +96,7 @@ class MistralService:
             ocr_response = await self.client.ocr.process_async(
                 model=MODEL_OCR, document=DocumentURLChunk(document_url=base64_pdf_url)
             )
-            text = ""
-            for page in ocr_response.pages:
-                text += page.markdown + "\n\n"
-            return text
+            return "".join(f"{page.markdown}\n\n" for page in ocr_response.pages)
         except Exception as e:  # noqa: BLE001 - OCR failure must not break the upload
             print(f"Error during OCR for {file_name}: {e}")
             return ""

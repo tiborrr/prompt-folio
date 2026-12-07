@@ -1,5 +1,6 @@
 from datetime import UTC, datetime, timedelta
 from typing import override
+from unittest.mock import AsyncMock
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -164,14 +165,18 @@ class _KeysStore(ContextStore):
 @pytest.mark.asyncio
 async def test_recaptcha_is_disabled_without_server_key():
     config = Settings(environment="PROD", admin_password="a-real-password")
-    service = await get_recaptcha_service(None, _KeysStore(""), config)  # pyright: ignore[reportArgumentType]
+    service = await get_recaptcha_service(
+        AsyncMock(spec=AsyncSession), _KeysStore(""), config
+    )
     assert await service.verify("")
 
 
 @pytest.mark.asyncio
 async def test_recaptcha_is_enforced_with_server_key():
     config = Settings(environment="PROD", admin_password="a-real-password")
-    service = await get_recaptcha_service(None, _KeysStore("key"), config)  # pyright: ignore[reportArgumentType]
+    service = await get_recaptcha_service(
+        AsyncMock(spec=AsyncSession), _KeysStore("key"), config
+    )
     assert not service.is_dev
 
 
