@@ -54,8 +54,8 @@ RUN groupadd --system --gid 999 nonroot \
 # Apply Debian security updates on top of the base image, so a fix is not held
 # back until the upstream image is rebuilt. Push builds reuse the cached layer, so
 # bump DEBIAN_SECURITY_REFRESH to pull in a Debian fix before the weekly no-cache
-# rebuild (2026-12-08: glibc 2.41-12+deb13u6, CVE-2026-84243).
-ARG DEBIAN_SECURITY_REFRESH=2026-12-08
+# rebuild (2026-12-17: shadow login.defs/passwd 1:4.17.5-0+deb13u1, CVE-2026-150246).
+ARG DEBIAN_SECURITY_REFRESH=2026-12-17
 RUN echo "Debian security refresh: ${DEBIAN_SECURITY_REFRESH}" \
  && apt-get update \
  && apt-get upgrade -y \
