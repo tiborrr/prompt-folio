@@ -87,7 +87,7 @@ def test_message_text_drops_thinking_chunks():
 
 
 @pytest.mark.asyncio
-async def test_ask_mistral_uses_large_4_and_hides_thinking():
+async def test_ask_mistral_uses_large_latest_and_hides_thinking():
     from mistralai.client.models import TextChunk, ThinkChunk
 
     message = MagicMock(
@@ -107,7 +107,7 @@ async def test_ask_mistral_uses_large_4_and_hides_thinking():
 
     assert result == "Visible answer"
     kwargs = complete_async.call_args.kwargs
-    assert kwargs["model"] == "mistral-large-4"
+    assert kwargs["model"] == "mistral-large-latest"
     assert kwargs["reasoning_effort"] == "low"
 
 
@@ -119,7 +119,7 @@ def _stream_event(
     return CompletionEvent(
         data=CompletionChunk(
             id="x",
-            model="mistral-large-4",
+            model="mistral-large-latest",
             choices=[
                 CompletionResponseStreamChoice(index=0, delta=delta, finish_reason=None)
             ],
@@ -165,7 +165,7 @@ async def test_stream_mistral_yields_text_and_skips_thinking():
 
     assert "".join(pieces) == "Hello there!"
     kwargs = stream_async.call_args.kwargs
-    assert kwargs["model"] == "mistral-large-4"
+    assert kwargs["model"] == "mistral-large-latest"
     assert kwargs["reasoning_effort"] == "low"
 
 
